@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voyager — AI Trip Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">✈</span>
+      <div>
+        <div class="brand-name">Voyager</div>
+        <div class="brand-sub">AI Trip Planner</div>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="plan">01 · Plan Trip</button>
+      <button class="tab-btn" data-tab="itinerary">02 · Itinerary</button>
+      <button class="tab-btn" data-tab="budget">03 · Budget</button>
+      <button class="tab-btn" data-tab="hotels">04 · Hotels</button>
+      <button class="tab-btn" data-tab="restaurants">05 · Restaurants</button>
+      <button class="tab-btn" data-tab="packing">06 · Packing List</button>
+      <button class="tab-btn" data-tab="expenses">07 · Expenses</button>
+      <button class="tab-btn" data-tab="chat">08 · Ask Voyager</button>
+    </nav>
+
+    <div class="trip-stub" id="active-trip-stub">
+      <div class="stub-label">Active trip</div>
+      <div class="stub-value" id="stub-destination">None yet</div>
+      <div class="stub-meta" id="stub-meta">Plan a trip to get started</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="content">
+
+    <!-- 01 PLAN -->
+    <section class="panel active" id="panel-plan">
+      <header class="panel-header">
+        <h1>Plan your trip</h1>
+        <p>Tell Voyager where you're headed — it builds the itinerary, predicts cost, and flags cheaper options if you're over budget.</p>
+      </header>
+
+      <form id="plan-form" class="card form-grid">
+        <label>Source city
+          <input type="text" name="source" placeholder="e.g. Hyderabad" required>
+        </label>
+        <label>Destination
+          <input type="text" name="destination" placeholder="e.g. Goa" list="destination-list" required>
+          <datalist id="destination-list">
+            <option value="Goa"><option value="Manali"><option value="Jaipur">
+            <option value="Kerala"><option value="Paris"><option value="Bangkok">
+            <option value="Bali"><option value="Dubai">
+          </datalist>
+        </label>
+        <label>Start date
+          <input type="date" name="start_date" required>
+        </label>
+        <label>End date
+          <input type="date" name="end_date" required>
+        </label>
+        <label>Budget (₹)
+          <input type="number" name="budget" placeholder="30000" min="0" required>
+        </label>
+        <label>Travelers
+          <input type="number" name="travelers" placeholder="2" min="1" value="2" required>
+        </label>
+        <label>Accommodation type
+          <select name="accommodation_type">
+            <option value="budget">Budget</option>
+            <option value="mid-range" selected>Mid-range</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </label>
+        <label>Transport
+          <select name="transport_type">
+            <option value="bus">Bus</option>
+            <option value="train" selected>Train</option>
+            <option value="flight">Flight</option>
+          </select>
+        </label>
+        <label>Season
+          <select name="season">
+            <option value="off-peak">Off-peak</option>
+            <option value="shoulder" selected>Shoulder</option>
+            <option value="peak">Peak</option>
+          </select>
+        </label>
+
+        <fieldset class="interests-field">
+          <legend>Interests</legend>
+          <div class="chip-group" id="interest-chips">
+            <label class="chip"><input type="checkbox" name="interests" value="beaches"><span>Beaches</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="nature"><span>Nature</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="food"><span>Food</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="adventure"><span>Adventure</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="shopping"><span>Shopping</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="temples"><span>Temples</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="nightlife"><span>Nightlife</span></label>
+            <label class="chip"><input type="checkbox" name="interests" value="art"><span>Art</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-primary" id="plan-submit">Generate itinerary →</button>
+      </form>
+
+      <div id="plan-status" class="status-line"></div>
+    </section>
+
+    <!-- 02 ITINERARY -->
+    <section class="panel" id="panel-itinerary">
+      <header class="panel-header">
+        <h1>Day-by-day itinerary</h1>
+        <p>Stops are ordered automatically to cut backtracking. Distance shown is the optimized route length for the day.</p>
+      </header>
+      <div id="itinerary-output" class="empty-state">Generate a trip in <strong>Plan Trip</strong> to see your itinerary here.</div>
+    </section>
+
+    <!-- 03 BUDGET -->
+    <section class="panel" id="panel-budget">
+      <header class="panel-header">
+        <h1>Budget prediction</h1>
+        <p>Powered by a trained regression model over destination, duration, season, and travel style.</p>
+      </header>
+      <div id="budget-output" class="empty-state">Generate a trip first, or predict a one-off estimate below.</div>
+
+      <form id="budget-form" class="card form-grid" style="margin-top:24px;">
+        <label>Destination
+          <input type="text" name="destination" placeholder="e.g. Goa" required>
+        </label>
+        <label>Duration (days)
+          <input type="number" name="duration" min="1" value="5" required>
+        </label>
+        <label>Travelers
+          <input type="number" name="travelers" min="1" value="2" required>
+        </label>
+        <label>Accommodation
+          <select name="accommodation_type">
+            <option value="budget">Budget</option>
+            <option value="mid-range" selected>Mid-range</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </label>
+        <label>Transport
+          <select name="transport_type">
+            <option value="bus">Bus</option>
+            <option value="train" selected>Train</option>
+            <option value="flight">Flight</option>
+          </select>
+        </label>
+        <label>Season
+          <select name="season">
+            <option value="off-peak">Off-peak</option>
+            <option value="shoulder" selected>Shoulder</option>
+            <option value="peak">Peak</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-secondary">Predict cost</button>
+      </form>
+    </section>
+
+    <!-- 04 HOTELS -->
+    <section class="panel" id="panel-hotels">
+      <header class="panel-header">
+        <h1>Hotel recommendations</h1>
+        <p>Ranked by rating, distance to attractions, and fit to your budget.</p>
+      </header>
+      <form id="hotel-form" class="card form-grid">
+        <label>Destination
+          <input type="text" name="destination" placeholder="e.g. Goa" required>
+        </label>
+        <label>Max ₹ / night
+          <input type="number" name="budget_per_night" placeholder="3000">
+        </label>
+        <label>Type
+          <select name="preferred_type">
+            <option value="">Any</option>
+            <option value="budget">Budget</option>
+            <option value="mid-range">Mid-range</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </label>
+        <label>Family friendly
+          <select name="family_friendly">
+            <option value="">No preference</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-secondary">Find hotels</button>
+      </form>
+      <div id="hotel-output" class="card-grid"></div>
+    </section>
+
+    <!-- 05 RESTAURANTS -->
+    <section class="panel" id="panel-restaurants">
+      <header class="panel-header">
+        <h1>Restaurant recommendations</h1>
+        <p>Filter by cuisine, budget, dietary needs, or set the mood for a romantic dinner.</p>
+      </header>
+      <form id="restaurant-form" class="card form-grid">
+        <label>Destination
+          <input type="text" name="destination" placeholder="e.g. Goa" required>
+        </label>
+        <label>Max price level (1–4)
+          <input type="number" name="max_price_level" min="1" max="4" placeholder="3">
+        </label>
+        <label class="checkbox-label"><input type="checkbox" name="veg_only"> Vegetarian friendly</label>
+        <label class="checkbox-label"><input type="checkbox" name="vegan_only"> Vegan options</label>
+        <label class="checkbox-label"><input type="checkbox" name="romantic_only"> Romantic setting</label>
+        <button type="submit" class="btn-secondary">Find restaurants</button>
+      </form>
+      <div id="restaurant-output" class="card-grid"></div>
+    </section>
+
+    <!-- 06 PACKING -->
+    <section class="panel" id="panel-packing">
+      <header class="panel-header">
+        <h1>Packing list</h1>
+        <p>Generated from the live weather forecast, trip length, and your chosen activities.</p>
+      </header>
+      <div id="packing-output" class="empty-state">Generate a trip in <strong>Plan Trip</strong> to build your packing list.</div>
+    </section>
+
+    <!-- 07 EXPENSES -->
+    <section class="panel" id="panel-expenses">
+      <header class="panel-header">
+        <h1>Expense tracker</h1>
+        <p>Log spending against your active trip and get an alert the moment you go over budget.</p>
+      </header>
+
+      <form id="expense-form" class="card form-grid">
+        <label>Category
+          <select name="category">
+            <option value="food">Food</option>
+            <option value="hotel">Hotel</option>
+            <option value="transport">Transport</option>
+            <option value="activity">Activity</option>
+            <option value="shopping">Shopping</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Label
+          <input type="text" name="label" placeholder="e.g. Dinner at Britto's">
+        </label>
+        <label>Amount (₹)
+          <input type="number" name="amount" min="0" required>
+        </label>
+        <label>Day #
+          <input type="number" name="day" min="1" value="1">
+        </label>
+        <button type="submit" class="btn-secondary">Add expense</button>
+      </form>
+
+      <div id="expense-summary" class="budget-meter empty-state">Plan a trip first to start tracking expenses.</div>
+      <div id="expense-list"></div>
+    </section>
+
+    <!-- 08 CHAT -->
+    <section class="panel" id="panel-chat">
+      <header class="panel-header">
+        <h1>Ask Voyager</h1>
+        <p>Ask about your itinerary, get restaurant picks, or check if you're on budget.</p>
+      </header>
+
+      <div class="chat-window" id="chat-window">
+        <div class="chat-msg assistant">Hi! Plan a trip and ask me things like "what should I do on day 2?" or "suggest a romantic dinner."</div>
+      </div>
+      <form id="chat-form" class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask a question about your trip…" autocomplete="off">
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

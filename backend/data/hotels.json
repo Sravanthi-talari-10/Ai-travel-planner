@@ -1,0 +1,19 @@
+[
+  {"id": 1, "name": "Seashell Backpackers Inn", "destination": "goa", "price_per_night": 1200, "rating": 4.2, "distance_km": 0.8, "amenities": ["wifi", "breakfast", "ac"], "type": "budget", "family_friendly": false},
+  {"id": 2, "name": "Palm Grove Beach Resort", "destination": "goa", "price_per_night": 5500, "rating": 4.6, "distance_km": 0.2, "amenities": ["wifi", "pool", "spa", "breakfast", "ac"], "type": "luxury", "family_friendly": true},
+  {"id": 3, "name": "Coconut Cove Cottages", "destination": "goa", "price_per_night": 2800, "rating": 4.4, "distance_km": 1.5, "amenities": ["wifi", "breakfast", "ac", "kitchen"], "type": "mid-range", "family_friendly": true},
+  {"id": 4, "name": "Snow Peak Homestay", "destination": "manali", "price_per_night": 1500, "rating": 4.3, "distance_km": 1.0, "amenities": ["wifi", "bonfire", "breakfast"], "type": "budget", "family_friendly": true},
+  {"id": 5, "name": "Himalayan Vista Resort", "destination": "manali", "price_per_night": 4800, "rating": 4.7, "distance_km": 3.2, "amenities": ["wifi", "spa", "breakfast", "heater"], "type": "luxury", "family_friendly": true},
+  {"id": 6, "name": "Pink City Heritage Haveli", "destination": "jaipur", "price_per_night": 3200, "rating": 4.5, "distance_km": 0.5, "amenities": ["wifi", "breakfast", "ac", "rooftop"], "type": "mid-range", "family_friendly": true},
+  {"id": 7, "name": "Rajwada Budget Stay", "destination": "jaipur", "price_per_night": 900, "rating": 3.9, "distance_km": 2.0, "amenities": ["wifi", "ac"], "type": "budget", "family_friendly": false},
+  {"id": 8, "name": "Backwater Bliss Houseboat", "destination": "kerala", "price_per_night": 4500, "rating": 4.8, "distance_km": 0.0, "amenities": ["meals", "ac", "sundeck"], "type": "luxury", "family_friendly": true},
+  {"id": 9, "name": "Spice Garden Homestay", "destination": "kerala", "price_per_night": 1600, "rating": 4.3, "distance_km": 1.8, "amenities": ["wifi", "breakfast"], "type": "budget", "family_friendly": true},
+  {"id": 10, "name": "Le Marais Boutique Hotel", "destination": "paris", "price_per_night": 12000, "rating": 4.6, "distance_km": 0.6, "amenities": ["wifi", "breakfast", "concierge"], "type": "luxury", "family_friendly": false},
+  {"id": 11, "name": "Montmartre Budget Hostel", "destination": "paris", "price_per_night": 3500, "rating": 4.0, "distance_km": 1.2, "amenities": ["wifi"], "type": "budget", "family_friendly": false},
+  {"id": 12, "name": "Sukhumvit City Hotel", "destination": "bangkok", "price_per_night": 2800, "rating": 4.3, "distance_km": 0.9, "amenities": ["wifi", "pool", "breakfast", "ac"], "type": "mid-range", "family_friendly": true},
+  {"id": 13, "name": "Riverside Bangkok Hostel", "destination": "bangkok", "price_per_night": 900, "rating": 4.0, "distance_km": 2.1, "amenities": ["wifi", "ac"], "type": "budget", "family_friendly": false},
+  {"id": 14, "name": "Ubud Jungle Villas", "destination": "bali", "price_per_night": 4200, "rating": 4.7, "distance_km": 1.4, "amenities": ["wifi", "pool", "breakfast", "spa"], "type": "luxury", "family_friendly": true},
+  {"id": 15, "name": "Kuta Surfer Hostel", "destination": "bali", "price_per_night": 1100, "rating": 4.1, "distance_km": 0.3, "amenities": ["wifi", "surfboard rental"], "type": "budget", "family_friendly": false},
+  {"id": 16, "name": "Downtown Dubai Suites", "destination": "dubai", "price_per_night": 9500, "rating": 4.6, "distance_km": 0.4, "amenities": ["wifi", "pool", "gym", "breakfast", "ac"], "type": "luxury", "family_friendly": true},
+  {"id": 17, "name": "Deira Budget Inn", "destination": "dubai", "price_per_night": 3200, "rating": 3.9, "distance_km": 3.5, "amenities": ["wifi", "ac"], "type": "budget", "family_friendly": false}
+]

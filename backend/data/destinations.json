@@ -1,0 +1,10 @@
+{
+  "goa": {"country": "India", "lat": 15.2993, "lon": 74.1240, "base_daily_cost": 2500, "tags": ["beaches", "nightlife", "food", "adventure"]},
+  "manali": {"country": "India", "lat": 32.2432, "lon": 77.1892, "base_daily_cost": 2200, "tags": ["nature", "adventure", "mountains"]},
+  "jaipur": {"country": "India", "lat": 26.9124, "lon": 75.7873, "base_daily_cost": 1800, "tags": ["heritage", "temples", "shopping", "food"]},
+  "kerala": {"country": "India", "lat": 10.8505, "lon": 76.2711, "base_daily_cost": 2400, "tags": ["nature", "beaches", "backwaters", "food"]},
+  "paris": {"country": "France", "lat": 48.8566, "lon": 2.3522, "base_daily_cost": 9000, "tags": ["shopping", "food", "heritage", "art"]},
+  "bangkok": {"country": "Thailand", "lat": 13.7563, "lon": 100.5018, "base_daily_cost": 4000, "tags": ["food", "shopping", "nightlife", "temples"]},
+  "bali": {"country": "Indonesia", "lat": -8.3405, "lon": 115.0920, "base_daily_cost": 3800, "tags": ["beaches", "nature", "adventure", "temples"]},
+  "dubai": {"country": "UAE", "lat": 25.2048, "lon": 55.2708, "base_daily_cost": 8500, "tags": ["shopping", "adventure", "nightlife"]}
+}

@@ -1,0 +1,18 @@
+[
+  {"id": 1, "name": "Britto's Beach Shack", "destination": "goa", "cuisine": ["seafood", "goan"], "price_level": 2, "rating": 4.5, "veg_friendly": true, "vegan_options": false, "romantic": true},
+  {"id": 2, "name": "Vinayak Family Restaurant", "destination": "goa", "cuisine": ["indian", "goan"], "price_level": 1, "rating": 4.2, "veg_friendly": true, "vegan_options": true, "romantic": false},
+  {"id": 3, "name": "Chalet Alpina", "destination": "manali", "cuisine": ["continental", "himachali"], "price_level": 2, "rating": 4.4, "veg_friendly": true, "vegan_options": true, "romantic": true},
+  {"id": 4, "name": "Johnson's Cafe", "destination": "manali", "cuisine": ["cafe", "italian"], "price_level": 2, "rating": 4.3, "veg_friendly": true, "vegan_options": false, "romantic": false},
+  {"id": 5, "name": "Laxmi Misthan Bhandar", "destination": "jaipur", "cuisine": ["rajasthani", "indian"], "price_level": 1, "rating": 4.5, "veg_friendly": true, "vegan_options": false, "romantic": false},
+  {"id": 6, "name": "Padao Rooftop", "destination": "jaipur", "cuisine": ["multicuisine"], "price_level": 3, "rating": 4.6, "veg_friendly": true, "vegan_options": true, "romantic": true},
+  {"id": 7, "name": "Kerala Kitchen", "destination": "kerala", "cuisine": ["kerala", "seafood"], "price_level": 1, "rating": 4.4, "veg_friendly": true, "vegan_options": true, "romantic": false},
+  {"id": 8, "name": "Rice Boat Restaurant", "destination": "kerala", "cuisine": ["kerala", "seafood"], "price_level": 2, "rating": 4.6, "veg_friendly": true, "vegan_options": false, "romantic": true},
+  {"id": 9, "name": "Le Petit Bistrot", "destination": "paris", "cuisine": ["french"], "price_level": 3, "rating": 4.7, "veg_friendly": false, "vegan_options": false, "romantic": true},
+  {"id": 10, "name": "Cafe de Quartier", "destination": "paris", "cuisine": ["french", "cafe"], "price_level": 2, "rating": 4.3, "veg_friendly": true, "vegan_options": true, "romantic": false},
+  {"id": 11, "name": "Jay Fai", "destination": "bangkok", "cuisine": ["thai", "street food"], "price_level": 2, "rating": 4.7, "veg_friendly": true, "vegan_options": true, "romantic": false},
+  {"id": 12, "name": "Vertigo Rooftop", "destination": "bangkok", "cuisine": ["international"], "price_level": 3, "rating": 4.6, "veg_friendly": true, "vegan_options": false, "romantic": true},
+  {"id": 13, "name": "Warung Babi Guling", "destination": "bali", "cuisine": ["indonesian"], "price_level": 1, "rating": 4.3, "veg_friendly": false, "vegan_options": false, "romantic": false},
+  {"id": 14, "name": "Sardine Beachfront", "destination": "bali", "cuisine": ["seafood", "mediterranean"], "price_level": 3, "rating": 4.6, "veg_friendly": true, "vegan_options": true, "romantic": true},
+  {"id": 15, "name": "Al Fanar Restaurant", "destination": "dubai", "cuisine": ["emirati"], "price_level": 2, "rating": 4.4, "veg_friendly": true, "vegan_options": false, "romantic": false},
+  {"id": 16, "name": "Pierchic", "destination": "dubai", "cuisine": ["seafood", "fine dining"], "price_level": 4, "rating": 4.8, "veg_friendly": true, "vegan_options": false, "romantic": true}
+]
